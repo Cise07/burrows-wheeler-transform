@@ -1,81 +1,68 @@
 # BWT Socket Project 🔄
 
-Questo progetto implementa un'architettura **Client-Server TCP** in Python per l'elaborazione di stringhe. Il sistema permette di inviare una parola a un server locale, il quale applica la **Trasformata di Burrows-Wheeler (BWT)** e restituisce il risultato codificato.
+This project implements a **TCP Client-Server** architecture in Python for string processing. The system allows sending a word to a local server, which applies the **Burrows-Wheeler Transform (BWT)** and returns the encoded result.
 
-Il progetto include un'interfaccia a riga di comando (CLI) colorata per migliorare la leggibilità dei messaggi di stato e degli errori.
+The project includes a colored command-line interface (CLI) to improve the readability of status messages and errors.
 
-## 📂 Struttura dei File
+## 📂 File Structure
 
-* **`server.py`**: Gestisce le connessioni in entrata. Rimane in ascolto sulla porta `5000`, riceve le stringhe, invoca la funzione BWT e restituisce la stringa trasformata.
-* **`client.py`**: Si connette al server, richiede l'input all'utente, invia il messaggio e mostra la risposta ricevuta.
-* **`bwt.py`**: Modulo contenente la logica matematica dell'algoritmo *Burrows-Wheeler Transform*.
+* **`server.py`**: Handles incoming connections. It listens on port `5000`, receives strings, invokes the BWT function, and returns the transformed string.
+* **`client.py`**: Connects to the server, requests input from the user, sends the message, and displays the received response.
+* **`bwt.py`**: Module containing the mathematical logic of the *Burrows-Wheeler Transform* algorithm.
 
-## ⚙️ Prerequisiti
+## ⚙️ Prerequisites
 
-* **Python 3.x** installato sul sistema.
-* Un terminale che supporti i codici di escape ANSI (Linux, macOS, PowerShell, o terminali moderni su Windows) per visualizzare correttamente i colori.
+* **Python 3.x** installed on the system.
+* A terminal supporting ANSI escape codes (Linux, macOS, PowerShell, or modern terminals on Windows) to correctly display colors.
 
-## 🚀 Come avviare il progetto
+## 🚀 How to Run the Project
 
-Per eseguire il progetto è necessario aprire due terminali separati: uno per il server e uno per il client.
+To execute the project, you need to open two separate terminals: one for the server and one for the client.
 
-### 1. Avvio del Server
-Apri il primo terminale ed esegui il server. Questo rimarrà in attesa di connessioni.
+### 1. Starting the Server
+Open the first terminal and run the server. It will remain waiting for connections.
 
 ```bash
 python server.py
 ```
-
-### 2. Avvio del Client
-Apri un secondo terminale ed esegui il client.
-
+### 2. Starting the Client
+Open a second terminal and run the client.
 ```bash
 python client.py
 ```
+### 3. Usage
+Once the client is started, the connection will be established.
 
-### 3. Utilizzo
+Enter the word you wish to encode when requested by the prompt:
 
- 1. Una volta avviato il clientm verrà stabilita la connessione.
- 2. Inserisci la parola che desideri codificare quando richiesto dal prompt:
-
- ```bash
-Parola da codificare: BANANA
+```bash
+Word to encode: BANANA
 ```
+## 🧠 BWT Algorithm Details
+The algorithm implemented in the bwt.py file performs the following operations:
 
-## 🧠 Dettagli sull'Algoritmo BWT
+1. Converts the input string to uppercase.
 
-L'algoritmo implementato nel file bwt.py esegue le seguenti operazioni:
+2. Adds special markers: ^ (start) and $ (end).
 
-1. Converte la stringa in input in maiuscolo.
+3. Generates all cyclic rotations of the string.
 
-2. Aggiunge i marcatori speciali: ^ (inizio) e $ (fine).
+4. Sorts the rotation matrix lexicographically.
 
-3. Genera tutte le rotazioni cicliche della stringa.
+5. Returns the last column of the matrix.
 
-4. Ordina la matrice delle rotazioni lessicograficamente.
-
-5. Restituisce l'ultima colonna della matrice.
-
-### Esempio di input/output:
-
+Input/Output Example:
 - Input: banana
 
-- Processato: ^BANANA$
+- Processed: ^BANANA$
 
-- Output BWT: ANNB^AA$
+- BWT Output: ANNB^AA$
 
-## 🔧 Configurazione
-Se desideri modificare l'indirizzo IP o la porta, puoi modificare le seguenti variabili all'inizio dei file server.py e client.py:
-
-Python
-
- ```Python
+## 🔧 Configuration
+If you wish to change the IP address or port, you can modify the following variables at the beginning of the server.py and client.py files:
+```bash
 HOST = "127.0.0.1"
 PORT = 5000
 ```
-
-
-## 🛡️ Gestione Errori
-Il codice gestisce il ciclo di vita della connessione utilizzando i context manager (with statement), garantendo che i socket vengano chiusi correttamente anche in caso di errori imprevisti o interruzione manuale.
-
-
+## 🛡️ Error Handling
+The code manages the connection lifecycle using context managers (with statement), ensuring that sockets are closed correctly even in the case of unexpected errors or manual interruption.
